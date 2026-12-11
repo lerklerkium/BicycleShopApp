@@ -1,0 +1,45 @@
+﻿<Window x:Class="BicycleShopApp.Views.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление заказами" Height="500" Width="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Список заказов" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+            <Button x:Name="BtnAddOrder" Content="Добавить заказ" Style="{StaticResource ActionButtonStyle}"
+                    Margin="20,0,0,0" Click="BtnAddOrder_Click" />
+        </StackPanel>
+
+        <!-- Список заказов по макету -->
+        <ListBox x:Name="LsbOrders" Grid.Row="1" HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#6A5ACD" BorderThickness="1" Margin="3" Padding="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{Binding OrderId, StringFormat={}Заказ №{0}}" FontWeight="Bold" FontSize="14" />
+                                <TextBlock Text="{Binding OrderStatus.StatusName, StringFormat={}Статус: {0}}" Margin="0,2" />
+                                <TextBlock Text="{Binding PickupPoint.PickupPointAddress, StringFormat={}Пункт выдачи: {0}}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding OrderDate, StringFormat={}Дата заказа: {0:dd.MM.yyyy}}" Foreground="Gray" Margin="0,2" />
+                            </StackPanel>
+
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Padding="5" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding OrderDeliveryDate, StringFormat={}Дата доставки:\n{0:dd.MM.yyyy}}" TextAlignment="Center" FontWeight="Bold" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>

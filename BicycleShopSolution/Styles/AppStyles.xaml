@@ -1,0 +1,29 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Цветовая палитра по руководству стиля "Велосипеды" -->
+    <Color x:Key="PrimaryBgColor">#FFFFFF</Color>
+    <Color x:Key="SecondaryBgColor">#6A5ACD</Color>
+    <Color x:Key="AccentBgColor">#4B0082</Color>
+    <Color x:Key="HighDiscountColor">#483D8B</Color>
+
+    <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{StaticResource PrimaryBgColor}" />
+    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="{StaticResource SecondaryBgColor}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentBgColor}" />
+
+    <!-- Единый шрифт Arial по руководству по стилю -->
+    <Style TargetType="Window">
+        <Setter Property="FontFamily" Value="Arial" />
+        <Setter Property="Background" Value="{StaticResource PrimaryBackgroundBrush}" />
+    </Style>
+
+    <Style x:Key="ActionButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="Arial" />
+        <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+</ResourceDictionary>
